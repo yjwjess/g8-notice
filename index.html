@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ko">
+<script>try{var t=localStorage.getItem("g8-theme");if(t==="paper"||t==="dos")document.documentElement.className=t;}catch(e){}</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,6 +39,63 @@ h1{font-size:1.15rem;margin:0 4px 6px}
 .ev.tentdue{border:1.5px dashed var(--due);color:var(--due)}
 .ev.hol{color:var(--hol);padding:0;font-weight:600}
 .note{margin:6px 4px 0;font-size:.8rem;font-weight:700;color:var(--due)}
+/* ===== 회의록 ===== */
+.top{display:flex;align-items:center;gap:8px;margin:0 4px 6px}
+.top h1{margin:0;flex:1}
+.jump{font-size:.78rem;color:var(--meet);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+#theme-btn{font:inherit;font-size:.78rem;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer;white-space:nowrap}
+.mins{margin:30px 4px 0;padding-top:14px;border-top:2px solid var(--ink);font-size:.95rem;line-height:1.7;word-break:keep-all;scroll-margin-top:8px}
+.mins h2{font-size:1.1rem;margin:0 0 10px}
+.mins .when{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}
+.mins h3{font-size:1rem;margin:16px 0 6px}
+.mins h3.sub{border-left:4px solid var(--meet);padding-left:8px}
+.mins h4{font-size:.95rem;margin:16px 0 4px}
+.mins p{margin:12px 0 4px}
+.mins ul,.mins ol{padding-left:1.3em;margin:6px 0}
+.mins li{margin:.3em 0}
+.mins .card{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.mins .card h3{margin:0 0 4px}
+.mins .key{background:#e8f0fa;border-color:transparent}
+.mins .warn{background:#fbeee6;border-color:transparent}
+.mins .why{color:var(--muted);font-size:.88rem}
+.mins table{border-collapse:collapse;width:100%;font-size:.85rem;margin:6px 0}
+.mins th,.mins td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.mins th{background:var(--soft);white-space:nowrap}
+.mins .who{display:inline-block;font-size:.72rem;font-weight:700;color:var(--meet);border:1px solid var(--meet);border-radius:999px;padding:0 7px;margin-right:3px;white-space:nowrap}
+.mins .chk{display:inline-block;font-size:.68rem;font-weight:700;color:var(--due);border:1px solid var(--due);border-radius:5px;padding:0 4px;margin-left:2px;white-space:nowrap}
+.mins details.disc{margin:16px 0 0;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.mins details.disc summary{cursor:pointer;font-weight:700;padding:4px 0}
+/* ===== 종이 테마 (전자잉크·종이책) ===== */
+html.paper{--ink:#000;--muted:#222;--line:#444;--soft:#f2f2f2;--meet:#000;--inst:#000;--trip:#000;--trip-soft:#ececec;--due:#000;--ok:#000;--ok-soft:#fff;--hol:#000;--sat:#000}
+html.paper *{box-shadow:none!important;transition:none!important}
+html.paper body{background:#fff;color:#000;font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR","Batang",serif}
+html.paper .ev,html.paper .legend i{background:#fff!important;color:#000!important;border:1px solid #000}
+html.paper .ev.meet,html.paper .legend i.meet{border:2px solid #000}
+html.paper .ev.inst,html.paper .legend i.inst{border:3px double #000}
+html.paper .ev.trip,html.paper .legend i.trip{background:#e6e6e6!important;border:1px solid #000}
+html.paper .ev.due,html.paper .legend i.due{border:2px solid #000;text-decoration:underline}
+html.paper .ev.work,html.paper .legend i.work{border:1px dotted #000}
+html.paper .ev.tent,html.paper .ev.tentdue,html.paper .legend i.tent{border:1.5px dashed #000}
+html.paper .ev.hol{border:none;text-decoration:underline}
+html.paper .day.today{box-shadow:inset 0 0 0 3px #000!important}
+html.paper .mins .key,html.paper .mins .warn{background:#fff;border:1.5px solid #000}
+html.paper .mins h3.sub{border-left-color:#000}
+/* ===== MS-DOS 테마 ===== */
+html.dos{--ink:#33ff33;--muted:#00c800;--line:#008800;--soft:#031203;--meet:#33ff33;--inst:#88ff66;--trip:#00aa00;--trip-soft:#021a02;--due:#ccff33;--ok:#33ff33;--ok-soft:#000;--hol:#ccff33;--sat:#66ff99;color-scheme:dark}
+html.dos *{box-shadow:none!important;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"D2Coding","Noto Sans KR",monospace!important}
+html.dos body{background:#000;color:#33ff33}
+html.dos .grid,html.dos .mins .card,html.dos .mins details.disc,html.dos #theme-btn,html.dos .jump{border-radius:2px}
+html.dos .ev{color:#000!important}
+html.dos .ev.meet{background:#33ff33}
+html.dos .ev.inst{background:#88ff66}
+html.dos .ev.trip{background:#00aa00}
+html.dos .ev.due{background:#ccff33}
+html.dos .ev.work{background:#000;color:#33ff33!important;border:1px dotted #33ff33}
+html.dos .ev.tent,html.dos .ev.tentdue{background:#000;color:#33ff33!important;border:1px dashed #33ff33}
+html.dos .ev.hol{background:none;color:#ccff33!important}
+html.dos .day.today{box-shadow:inset 0 0 0 2px #33ff33!important}
+html.dos .mins .key,html.dos .mins .warn{background:#031203;border:1px solid #008800}
+html.dos .mins h2,html.dos .mins h3,html.dos .mins h4,html.dos .mins b{color:#88ff66}
 @media (min-width:700px){
   main{padding:24px 20px 40px} h1{font-size:1.35rem}
   .day{min-height:86px;padding:3px 4px 5px} .num{font-size:.82rem} .ev{font-size:.74rem;padding:2px 5px}
@@ -46,17 +104,131 @@ h1{font-size:1.15rem;margin:0 4px 6px}
 </head>
 <body>
 <main>
-  <h1>2단 8분임 일정 (2026. 12. ~ 2027. 2.)</h1>
+  <div class="top">
+    <h1>2단 8분임 일정 (2026. 12. ~ 2027. 2.)</h1>
+    <a class="jump" href="#mins">회의록 ↓</a>
+    <button id="theme-btn" type="button" aria-label="화면 테마 바꾸기">기본</button>
+  </div>
   <div class="legend">
-    <span><i style="background:var(--meet)"></i>분임 줌</span>
-    <span><i style="background:var(--inst)"></i>연수원</span>
-    <span><i style="background:var(--trip)"></i>본연수(미국)</span>
-    <span><i style="background:var(--due)"></i>제출 마감</span>
-    <span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>개별 작업</span>
-    <span><i style="border:1.5px dashed var(--meet)"></i>미정·확인 필요</span>
+    <span><i class="meet" style="background:var(--meet)"></i>분임 줌</span>
+    <span><i class="inst" style="background:var(--inst)"></i>연수원</span>
+    <span><i class="trip" style="background:var(--trip)"></i>본연수(미국)</span>
+    <span><i class="due" style="background:var(--due)"></i>제출 마감</span>
+    <span><i class="work" style="background:var(--ok-soft);border:1px solid var(--ok)"></i>개별 작업</span>
+    <span><i class="tent" style="border:1.5px dashed var(--meet)"></i>미정·확인 필요</span>
     <span>★ 학교 방문</span>
   </div>
   <div id="cal"></div>
+  <section id="mins" class="mins">
+    <h2>1차 줌 회의록 <span class="when">2026. 12. 10.(목) 20:00 · 5명 참석</span></h2>
+<div class="card key">
+  <h3>한눈에 보기</h3>
+  <ol>
+    <li><b>연구 질문은 정책이 아니라 교사 개인의 경험과 인식을 묻습니다.</b> 문서로 미리 확인할 수 있는 정책(예: AI 정책)은 현지에서 묻지 않습니다.</li>
+    <li><b>학교 학업성적관리규정은 서·논술형 평가 비중을 확인하는 정도로만 씁니다.</b> 규정 비교의 비중은 낮춥니다.</li>
+    <li><b>최종 중심 주제는 아직 정하지 않았습니다.</b> 오늘 의견을 반영해 대표가 계획서 초안을 쓰고, 방향이 정해지면 다음 회의를 잡습니다.</li>
+    <li><b>할 일:</b> 모든 분임원은 다음 줌 회의 전까지 학교 학업성적관리규정(초등은 학년별 평가계획도 가능)을 원본 그대로 대표에게 보냅니다.</li>
+  </ol>
+</div>
+
+<h3 class="sub">1. 결정 사항</h3>
+<ol>
+  <li><b>연구 질문은 교사 개인의 경험과 인식을 묻는 방향으로 합니다.</b>
+    <div class="why">이유: 정책을 물으면 현지에서 얻을 것이 적습니다. AI 정책처럼 미리 확인할 수 있는 내용은 출국 전에 문서로 봅니다.</div></li>
+  <li><b>학업성적관리규정은 서·논술형 평가 비중을 확인하는 데만 씁니다. 규정 비교의 비중은 낮춥니다.</b>
+    <div class="why">이유: 회의 중에 확인한 학교 규정에는 AI 관련 문구가 없었습니다. 이의제기 절차를 미국과 비교하면 정책 논의로 흘러 답을 얻기 어렵다고 보았습니다.</div></li>
+</ol>
+
+<h3 class="sub">2. 할 일</h3>
+<table>
+  <tr><th>누가</th><th>무엇을</th><th>언제까지</th></tr>
+  <tr><td>대표</td><td>오늘 논의를 반영해 실행계획서 초안을 쓰고, 미리 확인한 배경 내용(정책 등)도 함께 정리해 공유</td><td>계획서 마감 12/20 전</td></tr>
+  <tr><td>분임원 전원</td><td>각 학교의 학업성적관리규정을 원본 그대로 대표에게 제출 (초등은 학년별 평가계획도 가능)</td><td>다음 줌 회의 전</td></tr>
+  <tr><td>대표</td><td>방향이 정해지고 논의할 내용이 생기면 다음 회의 일정 조율</td><td>초안 공유 뒤</td></tr>
+</table>
+
+<div class="card warn">
+  <h3>아직 정하지 않은 것</h3>
+  <ul>
+    <li><b>최종 중심 주제</b>: 대표의 계획서 초안에서 제안하고 함께 정합니다.</li>
+    <li><b>다음 회의 날짜</b>: 회의에서 정하지 않았습니다. 방향이 정해지면 대표가 잡습니다.</li>
+  </ul>
+</div>
+
+
+    <details class="disc">
+      <summary>3. 논의 내용 펼쳐 보기</summary>
+
+
+<h4>3-1. 회의 목적과 연구 성격 <span class="who">대표</span></h4>
+<ul>
+  <li>이번 연구는 <b>소규모 질적 비교 사례연구</b>입니다. 효과를 증명하는 연구가 아닙니다.</li>
+  <li>같은 질문을 서울 교사와 샌프란시스코 교사에게 하고 답을 비교합니다.</li>
+  <li>역할을 나눌 때는 초·중등에서 서·논술형 평가를 실제로 어떻게 하는지를 각자 준비합니다.</li>
+  <li>오늘은 5명이 주제(AI 시대의 서·논술형 평가)에 대해 평소 가진 의문을 돌아가며 말하고, 이를 반영해 주제를 조정하기로 했습니다.</li>
+</ul>
+
+<h4>3-2. 현장 의견</h4>
+
+<p><b>① 채점의 어려움과 AI 채점 도구</b></p>
+<ul>
+  <li>채점이 가장 큰 문제이고, 채점에는 AI를 활용해 보는 쪽이 맞다는 의견이 있었습니다. 학생들은 몰입해서 답을 쓰고 문항도 일상생활과 이어져 좋았지만, 채점에 시간이 오래 걸렸다고 했습니다.</li>
+  <li><span class="who">고교 국어</span> 수행평가를 서·논술형으로 보고 있습니다. B4 한 바닥, 줄글 1,000~1,500자 정도입니다.</li>
+  <li><span class="who">고교 국어</span> AI 채점 도구 '클립4'<span class="chk">이름 확인</span>를 혼자 쓰고 있습니다. 1분에 30명 이상의 답안을 가채점하고 점수 밑에 근거도 보여 줍니다. 초안이라 교사가 다시 검토해야 하지만, 맨땅에서 채점하는 것보다 크게 도움이 된다고 했습니다.</li>
+  <li><span class="who">고교 국어</span> 이 도구의 베타 버전에 교사 간 공동 평가 기능이 있습니다. 다른 선생님들이 대부분 써 보지 않아 학교에 들이지는 못했습니다.</li>
+  <li><span class="who">중학교 영어</span> 원어민이 아니어서 영어 글 채점에 AI(클로드 등) 도움을 받습니다. 글을 많이 읽다 보면 놓치는 부분(문법 등)을 잡아 줘서 편리하다고 했습니다.</li>
+</ul>
+
+<p><b>② 채점자 간 공정성</b></p>
+<ul>
+  <li><span class="who">고교 국어</span> 같은 채점 기준이라도 꼼꼼한 교사와 관대한 교사가 있습니다. 수행평가 채점 결과를 교사끼리 공유하지 않아 "이렇게 가도 되나" 하는 의구심이 든다고 했습니다.</li>
+  <li><span class="who">고교 국어</span> 수능이 서·논술형으로 바뀌면 채점이 객관적일 수 있을지 의문이라, 개인적으로는 바뀌지 않았으면 한다고 했습니다.</li>
+  <li><span class="who">중학교 영어</span> 수행평가도 처음에 함께 채점해 보고 기준을 맞춘 뒤, 평가 중에도 계속 이야기하는 구조가 있어야 채점자 간 신뢰도가 올라간다고 했습니다. 정기시험 서답형은 함께 기준을 세우고 두세 번 같이 채점한 뒤 각자 채점하고 바꿔 봅니다.</li>
+</ul>
+
+<p><b>③ 학생의 AI 과의존과 '정말 이해했나'</b></p>
+<ul>
+  <li><span class="who">고교 국어</span> 학생들이 AI로 초안을 받아 외워 와서 수행평가 시간에 받아쓰듯 씁니다. 준비 시간을 한 시간 주었더니 "집에서 하려고요"라고 한 학생이 있었고, 집에서 챗GPT로 준비하겠다는 뜻으로 들렸다고 했습니다.</li>
+  <li><span class="who">고교 국어</span> 글의 종류(예: 사회적 쟁점에 관한 글쓰기)를 미리 알려 주면 학생들이 자기 진로·관심사에 맞춰 글을 준비해 옵니다. (사전 공개 여부를 묻는 질문에 대한 답)</li>
+  <li><span class="who">중등</span> 세특을 쓰려고 정기고사 뒤 발표를 시키면, AI가 써 준 답을 그대로 보고 읽는 경우가 많아 정말 이해했는지 알기 어렵다고 했습니다. 해결책으로 사고구술 평가(플랫폼 '스노클'<span class="chk">이름 확인</span>)가 거론되지만, 그것도 교사에게 평가 부담이 된다고 했습니다.</li>
+  <li><span class="who">초등</span> 초등 6학년도 조사활동·발표 자료 만들기에서 AI를 많이 씁니다.</li>
+</ul>
+
+<p><b>④ 초등 교사의 관점</b></p>
+<ul>
+  <li><span class="who">초등</span> 초등은 여러 과목을 평가하다 보니 서·논술형 평가가 먼저 부담으로 다가옵니다. 솔직히 23명의 글을 읽는 것이 부담이라 AI 글쓰기 플랫폼 '자작자작'을 많이 씁니다.</li>
+  <li><span class="who">초등</span> 기준을 넣을 수 있고 점수와 피드백이 나와 편리하지만, 그것은 결국 AI의 피드백이지 교사 본인의 피드백이 아닙니다. "과연 이게 나의 역할이 맞나" 하는 두려움이 들었다고 했습니다.</li>
+  <li><span class="who">대표</span> 초등은 과목이 많아 교사가 평가를 꼼꼼히 할 동기가 약하고, 이 점이 초·중·고를 아우르는 연구 주제를 잡기 어렵게 한다고 짚었습니다.</li>
+</ul>
+
+<p><b>⑤ 채움AI(서울 서·논술형 AI 채점)</b></p>
+<ul>
+  <li><span class="who">중학교 영어</span> 실천학교에서 채움AI로 문항 출제에 참여했습니다. 채움AI는 과정 중심의 글쓰기 수행평가와 정기시험 서답형(한두 문장)의 중간쯤으로 느꼈다고 했습니다. 1시간 정도 수업 뒤 평가하도록 짜여 있고, 실제 맥락의 문항과 채점기준표 확정에 공을 들였습니다.</li>
+  <li><span class="who">중학교 영어</span> 올해는 실천학교에서 AI 채점의 신뢰도를 시험하는 단계라 만들어 둔 문항 중에서 골라 썼습니다. 내년에는 기존 문항을 써도 되고, 교사가 직접 문항을 만들어 시스템에서 볼 수도 있다고 들었습니다.</li>
+</ul>
+
+<h4>3-3. 연구 초점에 대한 의견</h4>
+<ul>
+  <li>후보로 평가 공정성, AI를 허용한 상태의 평가 방식, AI 없는 평가(구술 등)가 나왔습니다.</li>
+  <li>한 교사는 갈래를 나누지 말고 서·논술형에만 머물지 않고, 프로젝트형 과제나 채점에서 AI를 어떻게 쓰는지까지 넓혀 비교해도 의미 있겠다고 했습니다.</li>
+  <li>다른 교사는 후보 중 2번 쪽에 마음이 간다고 했습니다. 학생이 AI를 썼는지, 정말 자기 실력인지를 어떻게 검증할지, 그리고 샌프란시스코는 학교에서 AI를 쓰게 하는지, 쓰게 한다면 전면 허용인지 부분 허용인지가 궁금하다고 했습니다.</li>
+  <li>초등 조사활동처럼 서·논술형 밖의 AI 사용도 묻고 싶지만, 주제가 너무 벌어지면 그럴 필요는 없다는 의견도 있었습니다.</li>
+</ul>
+
+<h4>3-4. 학교 규정 자료</h4>
+<ul>
+  <li>대표가 학교 학업성적관리규정을 모으자고 하자, 무엇을 비교하려는지 질문이 나왔습니다. 서·논술형 평가 비중을 보려는 것이고, 초등은 학년별 평가계획이 더 나을 수 있다고 정리했습니다.</li>
+  <li><span class="who">초등</span> 초등은 생성형 AI 사용 지침상 학생이 학교에서 AI를 쓸 수 없어, 규정에 AI 사용 여부를 넣을 단계가 아닙니다. AI 규정이 있다면 중·고등에 있을 것이라고 했습니다.</li>
+  <li><span class="who">중등</span> 회의 중에 자기 학교 규정을 확인해 보니 AI 관련 문구는 없고 인정점, 출제, 수행평가, 분할 점수 같은 내용만 있었습니다.</li>
+  <li><span class="who">대표</span> 미국은 이의제기에 몇십 일이 걸리는 등 절차가 엄밀해 보이고, 한국은 전화 한 통으로 처리되는 차이가 있다고 했습니다.</li>
+</ul>
+
+<h4>3-5. 마무리</h4>
+<ul>
+  <li>방향이 정해지면 대표가 모임을 잡습니다.</li>
+</ul>
+    </details>
+  </section>
 </main>
 <script>
 /* ===== 일정 고치는 곳 =====
@@ -131,6 +303,19 @@ var MONTHS = [
   });
   document.getElementById('cal').innerHTML=out;
   if(jump && jump!=='m'+MONTHS[0][0]+pad(MONTHS[0][1])) document.getElementById(jump).scrollIntoView();
+})();
+
+(function(){
+  var NAMES={'':'기본',paper:'종이',dos:'DOS'}, ORDER=['','paper','dos'];
+  var btn=document.getElementById('theme-btn'), root=document.documentElement;
+  function cur(){return root.classList.contains('paper')?'paper':root.classList.contains('dos')?'dos':'';}
+  function show(){btn.textContent='테마: '+NAMES[cur()];}
+  btn.addEventListener('click',function(){
+    var n=ORDER[(ORDER.indexOf(cur())+1)%ORDER.length];
+    root.className=n; try{localStorage.setItem('g8-theme',n);}catch(e){}
+    show();
+  });
+  show();
 })();
 </script>
 </body>
