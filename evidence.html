@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ko">
+<script>try{var t=localStorage.getItem("g8-theme");if(t==="paper"||t==="dos")document.documentElement.className=t;}catch(e){}</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>근거 자료 · 2단 8분임</title>
+<style>
+:root{--ink:#1d1d1b;--muted:#6b6b66;--line:#e3e1da;--soft:#f3f2ee;
+  --meet:#1f5fa8;--inst:#5b3fa6;--trip:#0f766e;--trip-soft:#e3f3f1;--due:#c2410c;--ok:#1d6b45;--ok-soft:#e6f4ec;--hol:#c0392b;--sat:#2f63b5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1000px;margin:0 auto;padding:14px 8px 32px}
+h1{font-size:1.15rem;margin:0 4px 6px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.75rem;color:var(--muted);margin:0 4px 12px}
+.legend i{display:inline-block;width:12px;height:9px;border-radius:2px;margin-right:4px}
+.month{margin:0 0 22px;scroll-margin-top:8px}
+.month h2{font-size:1.05rem;margin:0 4px 6px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.dow{font-size:.72rem;font-weight:700;text-align:center;padding:3px 0;background:var(--soft);color:var(--muted)}
+.dow.sun{color:var(--hol)} .dow.sat{color:var(--sat)}
+.day{min-height:60px;border-top:1px solid var(--line);border-left:1px solid var(--line);padding:2px 2px 4px;min-width:0}
+.grid .day:nth-child(7n+8){border-left:none}
+.day.blank{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--soft) 5px 6px)}
+.day.tripday{background:var(--trip-soft)}
+.day.today{box-shadow:inset 0 0 0 2px var(--meet)}
+.num{font-size:.75rem;font-weight:700;padding-left:2px}
+.sun .num,.hol .num{color:var(--hol)} .sat .num{color:var(--sat)}
+.ev{display:block;font-size:.66rem;line-height:1.22;border-radius:4px;padding:1px 3px;margin-top:2px;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.ev.meet{background:var(--meet);color:#fff}
+.ev.inst{background:var(--inst);color:#fff}
+.ev.due{background:var(--due);color:#fff}
+.ev.trip{background:var(--trip);color:#fff}
+.ev.work{background:var(--ok-soft);color:var(--ok);border:1px solid #a9d3bb}
+.ev.tent{border:1.5px dashed var(--meet);color:var(--meet)}
+.ev.tentdue{border:1.5px dashed var(--due);color:var(--due)}
+.ev.hol{color:var(--hol);padding:0;font-weight:600}
+.note{margin:6px 4px 0;font-size:.8rem;font-weight:700;color:var(--due)}
+/* ===== 회의록 ===== */
+.top{display:flex;align-items:center;gap:8px;margin:0 4px 6px}
+.top h1{margin:0;flex:1}
+.jump{font-size:.78rem;color:var(--meet);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+#theme-btn{font:inherit;font-size:.78rem;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer;white-space:nowrap}
+.mins{margin:30px 4px 0;padding-top:14px;border-top:2px solid var(--ink);font-size:.95rem;line-height:1.7;word-break:keep-all;scroll-margin-top:8px}
+.mins h2{font-size:1.1rem;margin:0 0 10px}
+.mins .when{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}
+.mins h3{font-size:1rem;margin:16px 0 6px}
+.mins h3.sub{border-left:4px solid var(--meet);padding-left:8px}
+.mins h4{font-size:.95rem;margin:16px 0 4px}
+.mins p{margin:12px 0 4px}
+.mins ul,.mins ol{padding-left:1.3em;margin:6px 0}
+.mins li{margin:.3em 0}
+.mins .card{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.mins .card h3{margin:0 0 4px}
+.mins .key{background:#e8f0fa;border-color:transparent}
+.mins .warn{background:#fbeee6;border-color:transparent}
+.mins .why{color:var(--muted);font-size:.88rem}
+.mins table{border-collapse:collapse;width:100%;font-size:.85rem;margin:6px 0}
+.mins th,.mins td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.mins th{background:var(--soft);white-space:nowrap}
+.mins .who{display:inline-block;font-size:.72rem;font-weight:700;color:var(--meet);border:1px solid var(--meet);border-radius:999px;padding:0 7px;margin-right:3px;white-space:nowrap}
+.mins .chk{display:inline-block;font-size:.74rem;font-weight:700;color:var(--due);border:1px solid var(--due);border-radius:5px;padding:0 4px;margin-left:2px;white-space:nowrap}
+.mins details.disc{margin:16px 0 0;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.mins details.disc summary{cursor:pointer;font-weight:700;padding:4px 0}
+/* ===== 종이 테마 (전자잉크·종이책) ===== */
+html.paper{--ink:#000;--muted:#222;--line:#444;--soft:#f2f2f2;--meet:#000;--inst:#000;--trip:#000;--trip-soft:#ececec;--due:#000;--ok:#000;--ok-soft:#fff;--hol:#000;--sat:#000}
+html.paper *{box-shadow:none!important;transition:none!important}
+html.paper body{background:#fff;color:#000;font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR","Batang",serif}
+html.paper .ev,html.paper .legend i{background:#fff!important;color:#000!important;border:1px solid #000}
+html.paper .ev.meet,html.paper .legend i.meet{border:2px solid #000}
+html.paper .ev.inst,html.paper .legend i.inst{border:3px double #000}
+html.paper .ev.trip,html.paper .legend i.trip{background:#e6e6e6!important;border:1px solid #000}
+html.paper .ev.due,html.paper .legend i.due{border:2px solid #000;text-decoration:underline}
+html.paper .ev.work,html.paper .legend i.work{border:1px dotted #000}
+html.paper .ev.tent,html.paper .ev.tentdue,html.paper .legend i.tent{border:1.5px dashed #000}
+html.paper .ev.hol{border:none;text-decoration:underline}
+html.paper .day.today{box-shadow:inset 0 0 0 3px #000!important}
+html.paper .mins .key,html.paper .mins .warn{background:#fff;border:1.5px solid #000}
+html.paper .mins h3.sub{border-left-color:#000}
+/* ===== MS-DOS 테마 ===== */
+html.dos{--ink:#33ff33;--muted:#00c800;--line:#008800;--soft:#031203;--meet:#33ff33;--inst:#88ff66;--trip:#00aa00;--trip-soft:#021a02;--due:#ccff33;--ok:#33ff33;--ok-soft:#000;--hol:#ccff33;--sat:#66ff99;color-scheme:dark}
+html.dos *{box-shadow:none!important;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"D2Coding","Noto Sans KR",monospace!important}
+html.dos body{background:#000;color:#33ff33}
+html.dos .grid,html.dos .mins .card,html.dos .mins details.disc,html.dos #theme-btn,html.dos .jump{border-radius:2px}
+html.dos .ev{color:#000!important}
+html.dos .ev.meet{background:#33ff33}
+html.dos .ev.inst{background:#88ff66}
+html.dos .ev.trip{background:#00aa00}
+html.dos .ev.due{background:#ccff33}
+html.dos .ev.work{background:#000;color:#33ff33!important;border:1px dotted #33ff33}
+html.dos .ev.tent,html.dos .ev.tentdue{background:#000;color:#33ff33!important;border:1px dashed #33ff33}
+html.dos .ev.hol{background:none;color:#ccff33!important}
+html.dos .day.today{box-shadow:inset 0 0 0 2px #33ff33!important}
+html.dos .mins .key,html.dos .mins .warn{background:#031203;border:1px solid #008800}
+html.dos .mins h2,html.dos .mins h3,html.dos .mins h4,html.dos .mins b{color:#88ff66}
+@media (min-width:700px){
+  main{padding:24px 20px 40px} h1{font-size:1.35rem}
+  .day{min-height:86px;padding:3px 4px 5px} .num{font-size:.82rem} .ev{font-size:.74rem;padding:2px 5px}
+}
+
+/* ===== 근거 자료 ===== */
+:root{--s1:#0f4a96;--s2:#257de0;--s3:#84b9f3;--fill:#257de0;--track:#cce3fd;--card-bg:#fff}
+html.paper{--s1:#000;--s2:#777;--s3:#d0d0d0;--fill:#000;--track:#e6e6e6;--card-bg:#fff}
+html.dos{--s1:#33ff33;--s2:#00aa00;--s3:#035e03;--fill:#33ff33;--track:#032a03;--card-bg:#000}
+.lead{margin:0 4px;font-size:.88rem;color:var(--muted)}
+.howto{margin:8px 4px 0;font-size:.88rem;line-height:1.6;background:var(--soft);border-radius:8px;padding:8px 12px}
+.restrict{margin:4px 4px 0;font-size:.8rem;font-weight:700;color:var(--due)}
+.mins.evd{margin-top:12px}
+.mins .lbl{font-size:.8rem;font-weight:700;color:var(--muted);margin:10px 0 2px}
+.mins .card .lbl:first-child{margin-top:0}
+.mins .topic{margin:0;line-height:1.55;font-size:.9rem}
+.mins .topic b{font-size:1.02rem}
+.mins ol.thesis{margin:2px 0;padding-left:1.4em;font-size:.9rem}
+.thesis a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0 2px;font-size:.84rem;text-align:center}
+.moments .m{border:1px solid var(--line);border-radius:6px;padding:5px 4px;background:var(--card-bg);word-break:keep-all}
+.moments .bk{font-size:.74rem;font-weight:700;border-top:2px solid;padding-top:3px;margin-top:2px}
+.moments .k1{grid-column:1/3;color:var(--meet)} .moments .k2{grid-column:3/4;color:var(--due)}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;border:1px solid;border-radius:999px;padding:0 7px;margin-right:6px;white-space:nowrap;vertical-align:1px;line-height:1.5}
+.tag.kr{color:var(--due)} .tag.us{color:var(--trip)} .tag.our{color:var(--inst)}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}
+.mins .head{font-size:.93rem;font-weight:700;line-height:1.5}
+.head small{font-weight:400;color:var(--muted);font-size:.84rem}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 34% 4.2em;grid-template-areas:"lab bar v";gap:3px 10px;align-items:center;margin:8px 0;font-size:.86rem;line-height:1.4}
+.mrow .lab{grid-area:lab} .mrow .mbar{grid-area:bar} .mrow .v{grid-area:v}
+.mbar{display:block;height:10px;background:var(--track);border-radius:5px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--fill);border-radius:5px}
+.mrow .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.95rem}
+@media (max-width:560px){.mrow{grid-template-columns:minmax(0,1fr) 4.2em;grid-template-areas:"lab v" "bar bar"}}
+.seg{display:flex;gap:2px;height:28px;margin:8px 0 5px}
+.seg span{display:flex;align-items:center;padding-left:6px;border-radius:4px;font-size:.78rem;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
+.seg .s1{background:var(--s1);color:#fff} .seg .s2{background:var(--s2);color:#fff} .seg .s3{background:var(--s3);color:#111}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.lg i.s1{background:var(--s1)} .lg i.s2{background:var(--s2)} .lg i.s3{background:var(--s3)}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:8px 0;font-size:.86rem}
+.steps em{font-style:normal;color:var(--muted);flex-basis:100%;font-size:.82rem}
+.steps span{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-weight:700;background:var(--card-bg)}
+.steps span:last-child{border-color:var(--meet);color:var(--meet)}
+.steps i{font-style:normal;color:var(--muted)}
+.tl{position:relative;height:78px;margin:12px 2px 4px;font-size:.72rem}
+.tl .axis{position:absolute;left:0;right:0;top:29px;height:2px;background:var(--line)}
+.tl .span{position:absolute;top:23px;height:14px;background:var(--s3);border-radius:4px}
+.tl .pt{position:absolute;top:20px;min-width:4px;height:20px;background:var(--s1);border-radius:2px}
+.tl .pt.visit{background:var(--due)}
+.tl .lbl{position:absolute;margin:0;font-size:.72rem;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.3}
+.tl .tick{position:absolute;top:62px;color:var(--muted);font-size:.68rem}
+.mins .src,.src-in{font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:6px}
+.src-in{display:block;margin-top:2px}
+.mins .src a,.src-in a,.mins details a,.link-mins a,.note2 a{color:var(--meet)}
+details.q{margin-top:4px}
+details.q summary{cursor:pointer;font-size:.84rem;font-weight:700;color:var(--meet)}
+.mins .quote{font-size:.84rem;background:var(--soft);border-left:3px solid var(--line);padding:6px 9px;margin:6px 0;line-height:1.6;overflow-wrap:anywhere}
+.mins .caution{font-size:.86rem;margin:4px 0;line-height:1.55}
+.caution::before{content:"주의 ";font-weight:700;color:var(--due)}
+.mins .card.start{background:var(--soft);border-color:transparent}
+.card.start .quote{background:transparent;border-left-color:var(--inst)}
+.mins .body{font-size:.9rem;margin:6px 0;line-height:1.6}
+.mins .sub2{font-size:.86rem;color:var(--muted);margin:12px 0 0}
+.mins .note2{font-size:.86rem;margin:8px 0 0;font-weight:600}
+.mins .conclude{font-weight:700;font-size:.92rem;margin:14px 0 4px;padding-left:10px;border-left:3px solid var(--meet)}
+.mins ul.plain{padding-left:1.1em;margin:6px 0;font-size:.88rem}
+h4.part{font-size:.9rem;margin:18px 0 4px;color:var(--muted)}
+.mins .link-mins{font-size:.86rem;color:var(--muted);margin:4px 0}
+.mins table.why-table td{font-size:.84rem;line-height:1.6}
+.mins table.why-table td:first-child{font-weight:700;width:32%;word-break:keep-all}
+.who2{display:inline-block;font-size:.72rem;color:var(--muted)}
+.mins .foot{font-size:.84rem;color:var(--muted);margin-top:20px;line-height:1.6}
+html.paper .tag{color:#000} html.paper .mins .card.start{background:#fff;border:1.5px solid #000}
+html.paper .seg .s3{color:#000} html.paper .tl .pt.visit{background:#000}
+html.dos .seg .s1,html.dos .seg .s2{color:#000} html.dos .seg .s3{color:#33ff33}
+html.dos .tag.kr,html.dos .tag.us,html.dos .tag.our{color:#88ff66} html.dos .item{border-radius:2px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>근거 자료</h1>
+    <a class="jump" href="./">← 일정·회의록</a>
+    <button id="theme-btn" type="button" aria-label="화면 테마 바꾸기">기본</button>
+  </div>
+  <p class="lead">2단 8분임 실행계획서 초안 · 숫자와 인용은 2026. 12. 14. 원문과 대조</p>
+  <p class="howto">막대는 그렇다고 답한 사람의 비율입니다. 숫자 아래 작은 글씨가 출처이고, <b>▶ 원문</b>을 누르면 원래 문장과 주의할 점이 나옵니다.</p>
+
+
+  <section class="mins evd">
+
+<div class="card key">
+  <p class="lbl">주제</p>
+  <p class="topic"><b>AI 시대 서·논술형 평가에서 교사는 학생 글을 어떻게 확인하고 채점하는가</b><br>서울과 샌프란시스코 초·중·고 교사의 경험과 인식 비교</p>
+  <p class="lbl">논지</p>
+  <ol class="thesis">
+    <li><a href="#s1">서·논술형 평가는 늘어나는데, AI 때문에 믿기 어려워졌다.</a></li>
+    <li><a href="#s2">규정은 공정하게 하라고만 한다. 방법은 교사가 고른다.</a></li>
+    <li><a href="#s3">그래서 묻는다. 교사는 학생 글을 실제로 어떻게 확인하고 채점하나?</a></li>
+    <li>미국을 거울로 삼아 우리 방식을 다시 보고, 해 볼 것을 제안한다.</li>
+  </ol>
+  <p class="lbl">보는 곳: 과제 하나의 세 순간</p>
+  <div class="moments">
+    <div class="m"><b>㉠</b> 과제를 낼 때</div>
+    <div class="m"><b>㉡</b> 글을 받았을 때</div>
+    <div class="m"><b>㉢</b> 점수를 매길 때</div>
+    <div class="bk k1">확인 · 정말 학생 글인가</div>
+    <div class="bk k2">채점 · 점수가 공정한가</div>
+  </div>
+</div>
+
+<!-- ===== 1 ===== -->
+<h3 class="sub" id="s1">1. 서·논술형 평가는 늘어나는데, AI 때문에 믿기 어려워졌다</h3>
+
+<div class="item">
+  <div class="head"><span class="tag kr">서울</span>서·논술형 평가도, AI 채점도 늘린다</div>
+  <div class="steps"><em>중·고 서·논술형 비율</em><span>30%</span><i>→</i><span>35%</span><i>→</i><span>40%</span></div>
+  <div class="steps"><em>AI 자동채점 시스템</em><span>2025 66교</span><i>→</i><span>2026 110교</span><i>→</i><span>2027~ 전체 학교</span></div>
+  <div class="src">서울시교육청 「초·중·고 AI 교육 종합계획」 안내용 51쪽 (2026. 2.)</div>
+  <details class="q"><summary>원문</summary>
+    <p class="quote">"서·논술형평가 단계적 확대(중·고 30%→35%→40%)"<br>로드맵: 1단계('25) 시범 운영(66교), 2단계('26) 시범 운영 확대(110교), 3단계('27~) 전체 학교 확산. 2단계 사업에 '채점자 연수 운영'.<br>8쪽: "학습의 외주화: … 학습에 필요한 사고의 과정까지 도구에 전적으로 위임(outsourcing)하는 현상"</p>
+  </details>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag kr">서울</span>교사 3,344명</div>
+  <div class="mrow"><span class="lab">학생 과제 표절이 걱정된다</span><span class="mbar"><i style="width:92.4%"></i></span><b class="v">92.4%</b></div>
+  <div class="src">서울시교육청교육연구정보원 · 2025. 7. 조사 · 뉴시스 2026. 1. 11. · <a href="https://v.daum.net/v/20260111071208949" target="_blank" rel="noopener">기사</a></div>
+  <details class="q"><summary>원문과 주의</summary>
+    <p class="quote">"편향된 정보를 받아들일 것을 염려하는 교사와 과제 표절을 우려하는 교사는 각 92.4%(3089명)였다."</p>
+    <p class="caution">같은 조사의 '학생 94.7% 생성형 AI 사용 경험'은 중·고생만 조사한 값입니다.</p>
+  </details>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag us">미국</span>K-12(유치원~고3) 교사 545명</div>
+  <div class="mrow"><span class="lab">AI 때문에 학생 실력을 평가하기 어려워졌다</span><span class="mbar"><i style="width:57%"></i></span><b class="v">57%</b></div>
+  <div class="mrow"><span class="lab">AI가 학생과 교사 사이 신뢰를 깎는다</span><span class="mbar"><i style="width:59%"></i></span><b class="v">59%</b></div>
+  <div class="src">NPR/Ipsos · 무작위로 뽑은 표본 · 2026. 4. 27.~5. 5. · <a href="https://www.ipsos.com/sites/default/files/ct/news/documents/2026-06/NPR-Ipsos%20Education%20AI%20Topline%202026.pdf" target="_blank" rel="noopener">원문 PDF</a></div>
+  <details class="q"><summary>원문</summary>
+    <p class="quote">Q19 f. "AI is making it harder for me to assess students' level of knowledge" 57%<br>Q19 a. "AI is eroding the level of trust between students and teachers" 59%</p>
+  </details>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag kr">한국</span>중등교사 2,427명, 최근 3년</div>
+  <div class="mrow"><span class="lab">채점 이의신청·민원을 직접 겪었다</span><span class="mbar"><i style="width:48%"></i></span><b class="v">48%</b></div>
+  <div class="mrow"><span class="lab">직접 겪었거나 동료가 겪는 것을 봤다</span><span class="mbar"><i style="width:87.8%"></i></span><b class="v">87.8%</b></div>
+  <div class="src">전국중등교사노동조합 · 2026. 9. 온라인 설문 · 세계일보 2026. 10. 13. · <a href="https://www.segye.com/newsView/20261013514246" target="_blank" rel="noopener">기사</a></div>
+  <details class="q"><summary>원문과 주의</summary>
+    <p class="quote">"최근 3년간 채점 관련 이의신청이나 민원을 직접 경험한 교사는 48%였다. 직접 경험하거나 동료의 사례를 목격했다는 응답은 87.8%에 달했다."</p>
+    <p class="caution">노조 설문이라 스스로 응답한 교사들입니다. 서·논술형만이 아니라 채점 전반의 민원입니다.</p>
+  </details>
+</div>
+
+<!-- ===== 2 ===== -->
+<h3 class="sub" id="s2">2. 규정은 공정하게 하라고만 한다. 방법은 교사가 고른다</h3>
+
+<div class="card start">
+  <div class="head"><span class="tag our">우리 분임</span>모아 주신 학교 규정</div>
+  <p class="quote">"수행평가에서 인공지능(AI)도구를 활용하는 경우 평가의 공정성 및 신뢰성이 훼손되지 않도록 주의하고, 평가 시행 전 학생 유의사항을 충분히 안내한다."</p>
+  <ul class="plain">
+    <li>고 1곳, 초 2곳: 이 문장 그대로</li>
+    <li>중 1곳: "교과협의회에서 협의하고 학업성적관리위원회 심의를 거쳐" 평가계획을 세우는 절차가 더 있음</li>
+  </ul>
+  <p class="note2">지킬 것(공정성, 신뢰성)은 적혀 있습니다. 지키는 방법은 적혀 있지 않습니다.</p>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag kr">한국</span>이 문장의 출처: 교육부·시도교육청 「수행평가 시, AI 활용 관리 방안」 (2025. 12. 23.)</div>
+  <table>
+    <tr><th>교사</th><td>수행평가 전에 AI 활용 기준을 정하고, 학생이 AI 쓴 과정을 적게 지도</td></tr>
+    <tr><th>학교</th><td>학생 유의사항 안내, AI 활용 교육</td></tr>
+    <tr><th>평가</th><td>수업 시간에 교사가 과정을 직접 보는 실시간 활동 중심 평가</td></tr>
+    <tr><th>붙임</th><td>필요하면 제출물을 말로 설명하게 함 · AI가 일반적인 답을 내기 어렵게 과제를 짬</td></tr>
+  </table>
+  <div class="src"><a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=104984&amp;lev=0&amp;m=020402" target="_blank" rel="noopener">교육부 보도자료</a> · 같은 문장: 경기 고교 시행지침 11쪽, 중학교 12쪽 · 서울 시행지침 <span class="chk">확인 필요</span></div>
+  <details class="q"><summary>원문과 주의</summary>
+    <p class="quote">"교사가 수업 시간에 학생의 수행 과정을 직접 관찰할 수 있는 실시간 활동 중심의 평가를 운영함으로써 평가의 신뢰성을 높인다."<br>붙임: "…필요시 제출 내용에 대한 구술 설명 요구"<br>붙임 학생 안내 예시: "…교사의 질의에 적절한 답변을 하지 못하는 경우, 해당 내용은 채점에서 제외될 수 있음"</p>
+    <p class="caution">'채점에서 제외'는 학생 안내문 예시 문구입니다. 문서에 학교급 표시가 없고 예시는 중학교 국어입니다. AI 탐지기는 나오지 않습니다.</p>
+  </details>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag kr">한국</span>중등교사 2,262명이 본 이 지침</div>
+  <div class="mrow"><span class="lab">학교 현장에서 실질적으로 실행 불가능하다</span><span class="mbar"><i style="width:73%"></i></span><b class="v">73%</b></div>
+  <div class="mrow"><span class="lab">부정행위 판단·민원이 생기면 책임은 교사 개인에게 온다</span><span class="mbar"><i style="width:94%"></i></span><b class="v">94%</b></div>
+  <div class="src">전국중등교사노동조합 · 2026. 3. 6.~13. 온라인 설문 · 헤럴드경제 2026. 4. 6. · <a href="https://www.heraldk.com/article/2026040621312245110" target="_blank" rel="noopener">기사</a></div>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag us">캘리포니아</span>"AI 탐지 프로그램을 징계나 감점의 유일한 근거로 쓰지 말 것"</div>
+  <p class="body">의심이 들면 교사가 본 학생의 참여, 다른 방식의 평가, 학생이 썼다는 기록으로 판단합니다. 과제마다 AI를 언제 어떻게 쓸지, 최종 성적을 몇 점으로 할지도 담당 교사가 정합니다.</p>
+  <div class="src">캘리포니아 교육부(CDE) 「Model Policy: AI in Education」 · 2026. 6. · 모범안, 의무 아님 · <a href="https://www.cde.ca.gov/ci/pl/aipolicy.asp" target="_blank" rel="noopener">CDE</a> <span class="chk">원문 대조 필요</span></div>
+  <details class="q"><summary>원문</summary>
+    <p class="quote">"AI detection software should not be used as the sole basis for disciplinary action or grade penalty. Concerns about misuse must rely on educator evaluation of student engagement, alternative assessment, and documented evidence of authorship…"<br>"Educators should have the discretion to determine when and how AI may be used in individual assignments…"<br>"…the educator of record retains sole authority to determine final grades."</p>
+  </details>
+</div>
+
+<p class="conclude">두 나라 모두 방법은 교사가 고릅니다. 그래서 정책보다 교사가 실제로 하는 일을 묻습니다.</p>
+
+<!-- ===== 3 ===== -->
+<h3 class="sub" id="s3">3. 교사들이 지금 하는 일</h3>
+
+<h4 class="part">확인 · ㉠ 과제를 낼 때, ㉡ 글을 받았을 때</h4>
+
+<div class="item">
+  <div class="head"><span class="tag us">미국</span>AI 때문에 바꾼 것 (K-12 교사 545명)</div>
+  <div class="mrow"><span class="lab">손으로 하는 과제를 늘렸다</span><span class="mbar"><i style="width:39%"></i></span><b class="v">39%</b></div>
+  <div class="mrow"><span class="lab">수업 중에 하는 과제를 늘렸다</span><span class="mbar"><i style="width:39%"></i></span><b class="v">39%</b></div>
+  <div class="mrow"><span class="lab">AI를 쓰도록 과제를 다시 짰다</span><span class="mbar"><i style="width:13%"></i></span><b class="v">13%</b></div>
+  <div class="src">NPR/Ipsos 2026(위와 같은 조사) · 문항 Q14</div>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag us">미국</span>학생 본인 글인지 판단할 때 탐지기에 기대는 정도<br><small>탐지기를 써 본 교사 291명</small></div>
+  <div class="seg" role="img" aria-label="많이 13%, 조금 38%, 전혀 48%">
+    <span class="s1" style="flex:13" title="많이 기댄다 13%">13%</span><span class="s2" style="flex:38" title="조금 기댄다 38%">38%</span><span class="s3" style="flex:48" title="전혀 기대지 않는다 48%">48%</span>
+  </div>
+  <div class="lg"><span><i class="s1"></i>많이</span><span><i class="s2"></i>조금</span><span><i class="s3"></i>전혀</span></div>
+  <div class="src">NPR/Ipsos 2026 · 문항 Q16 a · 탐지기를 한 번도 안 써 본 교사는 42%</div>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag us">미국</span>중·고 교사 806명</div>
+  <div class="mrow"><span class="lab">AI 탐지 도구를 정기적으로 쓴다</span><span class="mbar"><i style="width:43%"></i></span><b class="v">43%</b></div>
+  <div class="mrow"><span class="lab">연수에서 탐지하는 법을 배웠다</span><span class="mbar"><i style="width:18%"></i></span><b class="v">18%</b></div>
+  <div class="mrow"><span class="lab">연수에서 의심될 때 대응하는 법을 배웠다</span><span class="mbar"><i style="width:15%"></i></span><b class="v">15%</b></div>
+  <div class="src">CDT(미국 비영리 연구기관) · 2025. 6.~8. · <a href="https://cdt.org/wp-content/uploads/2025/11/CDT-2025-Hand-in-Hand-Polling-111225-accessible.pdf" target="_blank" rel="noopener">원문 PDF</a> 22쪽, 36쪽</div>
+</div>
+
+<p class="link-mins">우리 분임: AI 초안을 외워 와서 받아쓰듯 쓰기, 발표에서 AI 답 읽기 → <a href="./#mins">줌① 회의록 3-2 ③</a></p>
+
+<h4 class="part">채점 · ㉢ 점수를 매길 때</h4>
+
+<div class="card start">
+  <div class="head"><span class="tag our">우리 분임</span>초등 교과전담, 6학년 사회·과학 서·논술형</div>
+  <p class="quote">"채점은 AI활용하지 않고 동료와 함께 채점을 진행했는데, 확실히 같이 채점을 해야 채점에 대한 신뢰도가 높아지는 것을 확인할 수 있었습니다."</p>
+  <p class="note2">중학교 영어의 공동 채점 → <a href="./#mins">줌① 회의록 3-2 ②</a></p>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag kr">한국</span>AI 채점·평가 지원을 써 본 중등교사 734명</div>
+  <div class="mrow"><span class="lab">AI 결과를 다시 확인하느라 업무가 늘었다</span><span class="mbar"><i style="width:64.1%"></i></span><b class="v">64.1%</b></div>
+  <div class="mrow"><span class="lab">AI와 교사의 판단이 다른 적이 있었다</span><span class="mbar"><i style="width:77.4%"></i></span><b class="v">77.4%</b></div>
+  <div class="mrow"><span class="lab">AI 채점 결과를 믿을 수 있었다</span><span class="mbar"><i style="width:14.6%"></i></span><b class="v">14.6%</b></div>
+  <div class="src">전국중등교사노동조합 · 2026. 9. · 세계일보 2026. 10. 13.</div>
+  <details class="q"><summary>주의</summary>
+    <p class="caution">77.4%와 14.6%가 734명 중 비율인지, 전체 응답자 중 비율인지 기사로는 알 수 없습니다.</p>
+  </details>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag us">미국</span>AI로 채점하는 교사는 적고, 지침을 받은 교사도 적다</div>
+  <div class="mrow"><span class="lab">AI를 써 본 교사 중 채점·피드백에 썼다</span><span class="mbar"><i style="width:15%"></i></span><b class="v">15%</b></div>
+  <p class="sub2">채점·피드백에 AI를 쓰는 법에 대해 받은 지침 (공립 교사 2,069명)</p>
+  <div class="seg" role="img" aria-label="공식 지침 8%, 비공식 지침 35%, 없음 58%">
+    <span class="s1" style="flex:8" title="공식 지침 8%"></span><span class="s2" style="flex:35" title="비공식 지침 35%">35%</span><span class="s3" style="flex:58" title="지침 없음 58%">58%</span>
+  </div>
+  <div class="lg"><span><i class="s1"></i>공식 8%</span><span><i class="s2"></i>비공식</span><span><i class="s3"></i>없음</span></div>
+  <div class="src">15%: NPR/Ipsos 2026 문항 Q7, AI를 써 본 교사 339명 중 비율(전체 545명으로 치면 약 9%) · 지침: Gallup·월튼가족재단 2026. 2.~3. · <a href="https://news.gallup.com/poll/710534/teachers-receive-no-formal-guidance.aspx" target="_blank" rel="noopener">기사</a></div>
+</div>
+
+<div class="item">
+  <div class="head"><span class="tag us">캘리포니아</span>주 중간평가의 쓰기 과제는 학교 교사가 손으로 채점하고, 예시 답안으로 기준을 먼저 맞춘다</div>
+  <div class="src">CAASPP(캘리포니아 주 학력평가) 「Hand Scoring ELA Performance Tasks」(영어 쓰기 과제 채점 안내) · <a href="https://www.caaspp-elpac.org/training-and-communication/training/upcoming-and-on-demand/hs-ela-performance-tasks" target="_blank" rel="noopener">원문</a></div>
+  <details class="q"><summary>원문과 주의</summary>
+    <p class="quote">"…hand scoring is a local responsibility." / 예시 답안과 정답표는 "…how to calibrate scoring before scoring their own students' work."</p>
+    <p class="caution">학교가 골라 쓰는 중간평가(Interim) 이야기입니다. 학년 말 정식 평가는 다릅니다. 함께 모여 맞추는 것이 의무는 아닙니다.</p>
+  </details>
+</div>
+
+<!-- ===== 4 ===== -->
+<h3 class="sub" id="s4">4. 샌프란시스코 사정</h3>
+
+<div class="item">
+  <div class="head"><span class="tag us">SFUSD</span>샌프란시스코 통합교육구(SFUSD)의 AI 정책은 아직 만드는 중이고, 우리는 그 사이에 간다</div>
+  <div class="tl" role="img" aria-label="12월 3일부터 1월 7일까지 의견 조사, 1월 26일부터 28일 학교 방문, 2월 12일 2학기 성적 마감">
+    <div class="axis"></div>
+    <div class="span" style="left:2.2%;width:38.9%"></div>
+    <div class="lbl" style="left:2.2%;top:0">AI 정책 의견 조사 12/3~1/7</div>
+    <div class="pt visit" style="left:62.2%;width:2.2%"></div>
+    <div class="lbl" style="left:63.3%;top:0;transform:translateX(-50%)">학교 방문 1/26~28</div>
+    <div class="pt" style="left:81.1%"></div>
+    <div class="lbl" style="left:81.1%;top:44px;transform:translateX(-50%)">초등 2학기 성적 마감 2/12</div>
+    <div class="tick" style="left:0">12월</div><div class="tick" style="left:34.4%">1월</div><div class="tick" style="left:68.9%">2월</div>
+  </div>
+  <ul class="plain">
+    <li>정책은 2027년 봄 교육위원회에 올릴 예정입니다. 정책을 물으면 조심스러운 답만 듣기 쉽습니다.</li>
+    <li>초등(TK~5학년, TK는 만 4세 과정) 성적표는 1~4점이고 3점이 학년 말 학년 수준 도달입니다. 1년에 세 번 매기고 학부모 상담 때 전합니다.</li>
+  </ul>
+  <div class="src">SFUSD <a href="https://www.sfusd.edu/services/community-input-sfusds-technology-ai-policy" target="_blank" rel="noopener">AI 정책 의견 조사</a> · <a href="https://www.sfusd.edu/ReportCards" target="_blank" rel="noopener">성적표 안내</a></div>
+</div>
+
+<div class="card warn">
+  <div class="head">초등은?</div>
+  <ul class="plain">
+    <li><span class="tag kr">한국</span>교육부 과장(국회 토론회): "대부분의 AI는 만 14세 수준 이하에 연령 제한이 있어 사실상 간접적으로 초등학생은 AI를 활용할 수 없는 효과가 있다" <span class="src-in">지디넷코리아 2026. 9. 10. · <a href="https://zdnet.co.kr/view/?no=20260910134042" target="_blank" rel="noopener">기사</a> · 금지 규정이 아니라 설명</span></li>
+    <li><span class="tag kr">한국</span>초등 4~6학년 51.2%가 AI를 써 봤다 <span class="src-in">한국언론진흥재단 2025 조사, 전자신문 2026. 6. 14. · <a href="https://m.etnews.com/20260612000292" target="_blank" rel="noopener">기사</a></span></li>
+    <li>교육부 관리 방안에는 학교급 표시가 없습니다. 초등 시행지침 반영 여부 <span class="chk">확인 필요</span></li>
+  </ul>
+</div>
+
+
+
+<details class="disc">
+  <summary>확인해 보고 뺀 자료</summary>
+  <ul class="plain">
+    <li><b>교육부 11. 24. "적발 시 전 과목 0점"</b>: 고교 정기시험장에서 휴대전화·스마트안경 부정행위를 막는 대책입니다. 수행평가나 AI로 쓴 과제와 관계없습니다. <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148976387" target="_blank" rel="noopener">정책브리핑</a></li>
+    <li><b>텍사스 교사 채점 일치도</b>: 텍사스 교육청 보고서 원문이 열리지 않았습니다.</li>
+    <li><b>Gallup "채점에 AI 월 1회 이상 16%"</b>: 다른 기사의 도표 값을 더한 수라서, 원문에 있는 NPR/Ipsos 15%를 씁니다.</li>
+  </ul>
+</details>
+
+<p class="foot">노조 설문은 스스로 응답한 교사들의 답이라 전체를 대표하지 않습니다. 미국 설문은 전국 자료라 샌프란시스코를 대표하지 않습니다.</p>
+
+  </section>
+</main>
+
+<script>
+(function(){
+  var NAMES={'':'기본',paper:'종이',dos:'DOS'}, ORDER=['','paper','dos'];
+  var btn=document.getElementById('theme-btn'), root=document.documentElement;
+  function cur(){return root.classList.contains('paper')?'paper':root.classList.contains('dos')?'dos':'';}
+  function show(){btn.textContent='테마: '+NAMES[cur()];}
+  btn.addEventListener('click',function(){
+    var n=ORDER[(ORDER.indexOf(cur())+1)%ORDER.length];
+    root.className=n; try{localStorage.setItem('g8-theme',n);}catch(e){}
+    show();
+  });
+  show();
+})();
+</script>
+</body>
+</html>
