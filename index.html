@@ -166,7 +166,7 @@ html.dos .mins h2,html.dos .mins h3,html.dos .mins h4,html.dos .mins b{color:#88
 </div>
 
 
-    <details class="disc">
+    <details class="disc" id="mins1-talk">
       <summary>3. 논의 내용 펼쳐 보기</summary>
 
 
@@ -310,7 +310,7 @@ html.dos .mins h2,html.dos .mins h3,html.dos .mins h4,html.dos .mins b{color:#88
 </div>
 
 
-    <details class="disc">
+    <details class="disc" id="mins2-talk">
       <summary>3. 논의 내용 펼쳐 보기</summary>
 
 
@@ -497,6 +497,20 @@ var MONTHS = [
     show();
   });
   show();
+})();
+</script>
+<script>
+/* 주소 끝 #mins, #mins2, #mins1-talk 같은 링크로 오면 접힌 회의록을 펼친다 */
+(function(){
+  function openTo(){
+    var id=decodeURIComponent(location.hash.slice(1)); if(!id) return;
+    var el=document.getElementById(id); if(!el) return;
+    if(el.tagName==='DETAILS') el.open=true;
+    var m=el.tagName==='SECTION'&&el.querySelector('details.mtg'); if(m) m.open=true;
+    for(var p=el.parentElement;p;p=p.parentElement) if(p.tagName==='DETAILS') p.open=true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange',openTo); openTo();
 })();
 </script>
 </body>
