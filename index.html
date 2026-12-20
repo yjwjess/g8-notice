@@ -66,6 +66,14 @@ h1{font-size:1.15rem;margin:0 4px 6px}
 .mins .chk{display:inline-block;font-size:.68rem;font-weight:700;color:var(--due);border:1px solid var(--due);border-radius:5px;padding:0 4px;margin-left:2px;white-space:nowrap}
 .mins details.disc{margin:16px 0 0;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
 .mins details.disc summary{cursor:pointer;font-weight:700;padding:4px 0}
+.mins details.mtg>summary{cursor:pointer;list-style:none}
+.mins details.mtg>summary::-webkit-details-marker{display:none}
+.mins details.mtg>summary h2{margin:0}
+.mins details.mtg>summary h2::before{content:"▸ ";color:var(--meet)}
+.mins details.mtg[open]>summary h2::before{content:"▾ "}
+.mins details.mtg>summary .when::after{content:" · 눌러서 펼치기"}
+.mins details.mtg[open]>summary .when::after{content:""}
+.mins details.mtg[open]>summary{margin-bottom:10px}
 /* ===== 종이 테마 (전자잉크·종이책) ===== */
 html.paper{--ink:#000;--muted:#222;--line:#444;--soft:#f2f2f2;--meet:#000;--inst:#000;--trip:#000;--trip-soft:#ececec;--due:#000;--ok:#000;--ok-soft:#fff;--hol:#000;--sat:#000}
 html.paper *{box-shadow:none!important;transition:none!important}
@@ -122,7 +130,7 @@ html.dos .mins h2,html.dos .mins h3,html.dos .mins h4,html.dos .mins b{color:#88
   </div>
   <div id="cal"></div>
   <section id="mins" class="mins">
-    <h2>1차 줌 회의록 <span class="when">2026. 12. 10.(목) 20:00 · 5명 참석</span></h2>
+    <details class="mtg"><summary><h2>1차 줌 회의록 <span class="when">2026. 12. 10.(목) 20:00 · 5명 참석</span></h2></summary>
 <div class="card key">
   <h3>한눈에 보기</h3>
   <ol>
@@ -230,9 +238,10 @@ html.dos .mins h2,html.dos .mins h3,html.dos .mins h4,html.dos .mins b{color:#88
   <li>방향이 정해지면 대표가 대면 모임을 잡습니다.</li>
 </ul>
     </details>
+    </details>
   </section>
   <section id="mins2" class="mins">
-    <h2>2차 줌 회의록 <span class="when">2026. 12. 15.(화) 21:00 · 5명 참석</span></h2>
+    <details class="mtg"><summary><h2>2차 줌 회의록 <span class="when">2026. 12. 15.(화) 21:00 · 5명 참석</span></h2></summary>
 <div class="card key">
   <h3>한눈에 보기</h3>
   <ol>
@@ -402,6 +411,7 @@ html.dos .mins h2,html.dos .mins h3,html.dos .mins h4,html.dos .mins b{color:#88
   <li>질문 마감과 올릴 곳은 방향이 바뀔 수 있어 아직 정하지 않았고, 대표가 단톡방에 안내합니다.</li>
   <li>대표는 이 페이지의 '근거 자료'를 읽어 보라고 했습니다.</li>
 </ul>
+    </details>
     </details>
   </section>
 </main>
